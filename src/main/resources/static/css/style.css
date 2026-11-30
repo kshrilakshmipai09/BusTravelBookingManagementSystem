@@ -1,0 +1,74 @@
+:root {
+  --bg: #f4f9ff;
+  --sidebar: #dcecfb;
+  --sky: #38a9e8;
+  --sky-dark: #1f86c4;
+  --navy: #17325c;
+  --head: #d6eafa;
+  --route: #e1f1fc;
+  --date: #def6ea;
+  --passenger: #ebe6fa;
+  --line: #d3e3f3;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--navy); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 230px; background: var(--sidebar); padding: 24px 14px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; flex-shrink: 0; }
+.sidebar .nav { flex: 1; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 700; color: var(--navy); padding: 0 12px 24px; }
+.brand i { color: var(--sky-dark); }
+.sidebar .nav-link { color: var(--navy); border-radius: 10px; padding: 11px 14px; margin-bottom: 6px; display: flex; gap: 12px; align-items: center; font-weight: 500; }
+.sidebar .nav-link:hover { background: rgba(255,255,255,.6); }
+.sidebar .nav-link.active { background: #fff; color: var(--sky-dark); box-shadow: 0 2px 8px rgba(23,50,92,.08); }
+.sidebar .nav-link:focus-visible, .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+.content { flex: 1; padding: 28px; min-width: 0; }
+
+.banner { background: linear-gradient(100deg, #cfe8fb 0%, #eaf5ff 60%, #fff 100%); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 32px; margin-bottom: 20px; overflow: hidden; border: 1px solid var(--line); }
+.banner h1 { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 700; margin: 0 0 6px; }
+.banner p { margin: 0; font-size: 1.15rem; color: var(--sky-dark); font-style: italic; }
+.banner-art { width: 340px; max-width: 42%; height: auto; border-radius: 12px; flex-shrink: 0; }
+
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(23,50,92,.05); }
+.panel-title { font-weight: 700; margin-bottom: 18px; }
+.form-label { font-weight: 600; font-size: .9rem; }
+.form-control, .form-select { border-color: #bcd6ee; color: var(--navy); }
+.form-control:focus, .form-select:focus { border-color: var(--sky); box-shadow: 0 0 0 .2rem rgba(56,169,232,.2); }
+
+.btn-sky { background: var(--sky); border-color: var(--sky); color: #fff; font-weight: 600; }
+.btn-sky:hover { background: var(--sky-dark); border-color: var(--sky-dark); color: #fff; }
+
+.table { color: var(--navy); }
+.table thead th { background: var(--head); color: var(--navy); border-bottom: 0; white-space: nowrap; font-weight: 600; }
+.table tbody tr:hover { --bs-table-hover-bg: #f1f8ff; }
+.search-box { max-width: 320px; }
+
+.stat-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+.stat-card i { font-size: 1.8rem; color: var(--sky-dark); background: var(--head); width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; }
+.stat-card h3 { margin: 0; font-weight: 700; }
+.stat-card small { color: #5a6f8f; }
+
+.report-card { border-radius: 16px; padding: 22px; height: 100%; border: 1px solid rgba(23,50,92,.08); }
+.report-card h5 { font-weight: 700; margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+.report-card.route { background: var(--route); }
+.report-card.date { background: var(--date); }
+.report-card.passenger { background: var(--passenger); }
+.report-result { margin-top: 16px; }
+.report-result table { background: #fff; font-size: .85rem; margin: 0; }
+.report-result .table-responsive { border-radius: 10px; }
+.report-summary { font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+.empty-note { background: rgba(255,255,255,.7); border-radius: 10px; padding: 12px; text-align: center; font-size: .9rem; }
+
+.alert-box { position: fixed; top: 16px; right: 16px; z-index: 2000; width: min(380px, calc(100vw - 32px)); }
+.pagination .page-link { color: var(--sky-dark); }
+.pagination .active .page-link { background: var(--sky); border-color: var(--sky); color: #fff; }
+
+@media (max-width: 991.98px) {
+  .sidebar { position: fixed; left: -240px; z-index: 1500; transition: left .2s; box-shadow: 4px 0 16px rgba(0,0,0,.15); }
+  .sidebar.open { left: 0; }
+  .content { padding: 16px; }
+  .banner { padding: 18px; }
+  .banner-art { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
